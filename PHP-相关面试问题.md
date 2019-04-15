@@ -1,6 +1,6 @@
-1. 列举出几种你知道的PHP遍历或者迭代数组的方法
+## 列举出几种你知道的PHP遍历或者迭代数组的方法
 
-2. PHP发送HTTP请求的6种方法
+## PHP发送HTTP请求的6种方法
 
 方法1: 用 `file_get_contents` 以get方式获取内容：
 
@@ -227,4 +227,111 @@ curl_close($ch);
 
 
 echo $file_contents;
+```
+
+## const,static,public,private,protected的区别
+const: 定义常量，一般定义后不可改变
+
+static: 静态，类名可以访问
+
+public: 表示全局，类内部外部子类都可以访问；
+
+private: 表示私有的，只有本类内部可以使用；
+
+protected: 表示受保护的，只有本类或子类或父类中可以访问；
+
+定义常量也可用 define 定义。
+
+const与define在定义常量时会有如下区别：
+
+const用于类成员变量，一经定义不可修改，define用于全局常量，不可用于类成员变量的定义， 
+const可在类中使用，define不能。
+
+const定义的常量大小写敏感，而define可通过第三个参数(为TRUE表示大小写不敏感)来指定大小写是否敏感。 
+在运行时定义一个常量。define('TXE',100,TRUE);
+
+const不能在条件语句中定义常量，而define函数可以。if($a>10){define('LE','hello');}
+
+```js
+class Demo
+{
+
+    //定义常量【自php5.3后】,一个常量是属于一个类的，而不是某个对象的
+    //不可改变的
+    const EVENT = 'const';
+
+    static $event = 'static';
+
+    public $eventPublic = 'public';
+
+    private $eventPrivate = 'private';
+
+    protected $eventProtected = 'protected';
+
+
+    public function test()
+    {
+        //使用self访问类中定义的常量
+        echo self::EVENT.'<br/>';
+
+        //同常量一样使用self
+        echo self::$event.'<br/>';
+
+        //公共变量，受保护的变量，私密的变量通过$this访问
+        echo $this->eventPublic.'<br/>';
+
+        //受保护的和私密的变量只能在当前类中访问
+        echo $this->eventPrivate.'<br/>';
+        echo $this->eventProtected.'<br/>';
+    }
+
+
+    //魔术方法
+    public function __get($name)
+    {
+        return $this->$name;
+    }
+
+}
+
+
+class One extends Demo
+{
+
+    public function testOne()
+    {
+        //可继承父级使用parent访问
+        echo parent::EVENT.'<br/>';
+        echo parent::$event.'<br/>';
+
+        //也可通过父类直接访问
+        echo Demo::EVENT.'<br/>';
+        echo Demo::$event.'<br/>';
+
+        //继承父级中的成员变量后，只能访问公共变量
+        //私有变量和受保护的变量不能在子类中访问
+        echo $this->eventPublic;
+
+    }
+
+}
+$obj_1 = new Demo;
+$obj_1->test();
+echo "=================<br/>";
+$obj = new One;
+$obj->testOne();
+```
+运行结果:
+```js
+const
+static
+public
+private
+protected
+=================
+const
+static
+const
+static
+public
 ```
