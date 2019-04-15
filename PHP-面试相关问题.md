@@ -460,3 +460,44 @@ call_user_func(array($obj,'_Two'),2,3,4);
 和call_user_func函数类似的还有call_user_func_array,call_user_func_array的作用和call_user_func的作用一样，
 
 不同的是call_user_func用回调函数处理字符，而call_user_func_array用回调处理数组，也就是说call_user_func_array的参数二只能为数组。
+## PHP易错面试题3道
+```js
+<?phpclass SomeClass{
+
+    private $properties = [];
+    public function __set($name, $value)
+    {
+       $this->properties[$name] = $value;
+    }
+    public function __get($name)
+    {
+        return $this->properties[$name];
+    }}
+
+$obj = new SomeClass();
+
+$obj->name = 'phpgod';
+
+$obj->age = 2;
+
+$obj->gender = 'male';
+
+var_dump($obj->name);
+
+//output:string(6) "phpgod"
+
+var_dump(isset($obj->name));
+
+//output:bool(false)，你的答案对了吗？为什么
+<?php
+   //第2题：
+    $arr = [1,2,3];
+    foreach($arr as &$v) {
+        //nothing todo.
+    }
+    foreach($arr as &$v) {
+        //nothing todo.
+    }
+    var_export($arr);
+    //output:array(0=>1,1=>2,2=>2)，你的答案对了吗？为什么?>
+```
